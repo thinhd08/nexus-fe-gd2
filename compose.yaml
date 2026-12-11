@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:18-alpine
+    image: postgres:16-alpine
     container_name: nexus-db
     restart: unless-stopped
     environment:
@@ -12,15 +12,6 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
 
-  # redis:
-  #   image: redis:7-alpine
-  #   container_name: nexus-redis
-  #   restart: unless-stopped
-  #   ports:
-  #     - "6379:6379"
-  #   volumes:
-  #     - redis_data:/data
-
   backend:
     build:
       context: ../nexus-be-gd2
@@ -29,10 +20,8 @@ services:
     restart: unless-stopped
     depends_on:
       - db
-      # - redis
     environment:
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB} # ?psycopg3 la default khi dung .env
-      # REDIS_URL: redis://redis:6379/0
     ports:
       - "8000:8000"
 
@@ -53,4 +42,3 @@ services:
 
 volumes:
   pg_data:
-  redis_data:
